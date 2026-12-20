@@ -64,13 +64,13 @@ select{
     background-color: var(--corFundoEscuro);
 }
 
-#q8divTituloFuncao{
+#divTituloFuncao{
     width: 100%;
     padding: 20px 0px 0px 10px;
     box-sizing: border-box;
 }
 
-#q8divBotao {
+#divBotao {
     width: 100%;
     display: flex;
     gap: 2px;
@@ -106,7 +106,7 @@ select{
     width: 100%;
 }
 
-#q8divBotao{
+#divBotao{
     overflow: hidden;
 }
 
@@ -169,7 +169,7 @@ select{
 }
 /*radio*/
 
-#q8container{
+#container{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
     gap: 10px;

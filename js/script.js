@@ -1,10 +1,26 @@
+// variavel que guarda as tarefas com suas informacaoes de base
 let tarefas = [
-  { id: 0, titulo: "terminar a abençuada atividade do tecnico", descricao: "q5, q6, q7, q8, q9 , q10", statusProridade: "alta", prazo: "2026-11-29", statusConcluida: false }
+  { id: 0, titulo: "terminar a abençuada atividade do tecnico", descricao: "q5, q6, q7, , q9 , q10", statusProridade: "alta", prazo: "2026-11-29", statusConcluida: false }
 ]
 let geradorId = 0
 
+// ------ oque fica fora de todas as funcoes
 
-function q8gerenciarLocalStorage(tipo) {
+let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = pegarElementos('elementos')
+  selectOrdem.addEventListener('change', () => {
+    console.log(selectOrdem.value)
+    atualizarTarefas()
+
+  })
+  selectFiltrar.addEventListener('change', () => {
+    console.log(selectFiltrar.value)
+    atualizarTarefas()
+  })
+gerenciarLocalStorage('pull')
+  
+//-----
+
+function gerenciarLocalStorage(tipo) {
   if (tipo == 'push') {
     localStorage.clear()
     localStorage.setItem('createId', geradorId)
@@ -17,36 +33,21 @@ function q8gerenciarLocalStorage(tipo) {
       console.log(geradorId)
       tarefas = JSON.parse(localStorage.getItem('tasks'))
       console.log("puchado do localStorage")
-      q8atualizarTarefas()
+      atualizarTarefas()
     }
   }
 }
-// q8 seria oque ficaria fora de todas as funcoes
-q8()
-function q8() {
-  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = q8pegarElementos('elementos')
-  selectOrdem.addEventListener('change', () => {
-    console.log(selectOrdem.value)
-    q8atualizarTarefas()
 
-  })
-  selectFiltrar.addEventListener('change', () => {
-    console.log(selectFiltrar.value)
-    q8atualizarTarefas()
-  })
-  // q8atualizarTarefas()
-  q8gerenciarLocalStorage('pull')
-}
-function q8pegarElementos(tipo) {
-  const inputTitulo = document.querySelector(`#q8titulo`)
-  const textareaDescricao = document.querySelector(`#q8descricao`)
-  const selectPrioridade = document.querySelector(`#q8prioridade`)
-  const inputPrazo = document.querySelector(`#q8inputPrazo`)
+function pegarElementos(tipo) {
+  const inputTitulo = document.querySelector(`#titulo`)
+  const textareaDescricao = document.querySelector(`#descricao`)
+  const selectPrioridade = document.querySelector(`#prioridade`)
+  const inputPrazo = document.querySelector(`#inputPrazo`)
 
-  const container = document.querySelector(`#q8container`)
+  const container = document.querySelector(`#container`)
 
-  const selectFiltrar = document.querySelector(`#q8selectFiltrar`)
-  const selectOrdem = document.querySelector(`#q8selectOrdem`)
+  const selectFiltrar = document.querySelector(`#selectFiltrar`)
+  const selectOrdem = document.querySelector(`#selectOrdem`)
 
   let titulo = inputTitulo.value
   let descricao = textareaDescricao.value
@@ -65,8 +66,8 @@ function q8pegarElementos(tipo) {
   }
 }
 
-function q8criarOUmudarTarefa(acao, index, idMudar) {
-  let { titulo, descricao, prioridade, prazo, filtro, ordem } = q8pegarElementos('values')
+function criarOUmudarTarefa(acao, index, idMudar) {
+  let { titulo, descricao, prioridade, prazo, filtro, ordem } = pegarElementos('values')
   if (titulo == "") {
     alert("escreva titulo")
     return
@@ -91,12 +92,12 @@ function q8criarOUmudarTarefa(acao, index, idMudar) {
   if (acao == 'mudar') {
     tarefas[index] = { id: idMudar, titulo: titulo, descricao: descricao, statusProridade: prioridade, prazo: prazo, statusConcluida: false }
     console.log("alterado")
-    q8mudarModo('criar')
+    mudarModo('criar')
   }
-  q8atualizarTarefas()
+  atualizarTarefas()
 }
 
-function q8encontarId(id) {
+function encontarId(id) {
   let indexId = tarefas.findIndex(tarefa => tarefa.id == id)
   // provalvelmente nao ocorrera o if
   if (indexId == -1) {
@@ -107,22 +108,22 @@ function q8encontarId(id) {
 }
 
 // chamar no script.js
-function q8atualizarTarefas() {
+function atualizarTarefas() {
   console.log("visualização atualizada")
-  let container = q8pegarElementos('container')
-  let { titulo, descricao, prioridade, prazo, filtro, ordem } = q8pegarElementos('values')
+  let container = pegarElementos('container')
+  let { titulo, descricao, prioridade, prazo, filtro, ordem } = pegarElementos('values')
 
   let html = "Sem nenhuma tarefa"
   if (tarefas.length != 0) {
     // Organizacao
     let ordemDasTarefas = ""
     if (ordem == 'ordenarPrioridade') {
-      ordemDasTarefas = Q8organizarPorPrioridade()
+      ordemDasTarefas = organizarPorPrioridade()
       // adicionar num data
       ordemDasTarefas = addTarefasNumData('jaOrganizado', ordemDasTarefas)
     }
     if (ordem == 'ordenarPrazo') {
-      ordemDasTarefas = q8organizarPorPrazo()
+      ordemDasTarefas = organizarPorPrazo()
     }
 
     // filtragem
@@ -160,8 +161,8 @@ function q8atualizarTarefas() {
                 <details>
                     <summary class="iconMore"></summary>
                     <div class="detailsConteudo">
-                    <button onclick="q8deletar(${tarefa.id})" class="botaoPequeno deletar">DELET</button>
-                    <button onclick="q8editar(${tarefa.id})" class="botaoPequeno editar">Editar</button></div>
+                    <button onclick="deletar(${tarefa.id})" class="botaoPequeno deletar">DELET</button>
+                    <button onclick="editar(${tarefa.id})" class="botaoPequeno editar">Editar</button></div>
                 </details>
             </div>
             <textarea class="descricao" readOnly>${tarefa.descricao}</textarea>
@@ -173,7 +174,7 @@ function q8atualizarTarefas() {
             </div>
             <hr>
             <label class="checkBoxCustomizada">
-                <input type="checkbox" onclick="q8mudarStatusConcluida(${tarefa.id})" ${checked}>
+                <input type="checkbox" onclick="mudarStatusConcluida(${tarefa.id})" ${checked}>
                 <span class="checkMark"></span>
                 <span class="checkMarkText"></span>
             </label>
@@ -189,10 +190,10 @@ function q8atualizarTarefas() {
   else {
     console.log("sem material para preencher")
     limparPreenchimento()
-    q8mudarModo('criar')
+    mudarModo('criar')
   }
   container.innerHTML = html
-  q8gerenciarLocalStorage('push')
+  gerenciarLocalStorage('push')
 }
 function filtrarPendentes(terefasOrganizada) {
   let filtro = terefasOrganizada.filter(tarefa => tarefa.statusConcluida == false)
@@ -222,7 +223,7 @@ function filtrarAtrazadas(terefasOrganizada) {
   return filtro
 }
 
-function Q8organizarPorPrioridade() {
+function organizarPorPrioridade() {
   let tarefasPrioridadeAlta = tarefas.filter(tarefa => tarefa.statusProridade.includes('alta'))
   let tarefasPrioridadeMedia = tarefas.filter(tarefa => tarefa.statusProridade.includes('media'))
   let tarefasPrioridadeBaixa = tarefas.filter(tarefa => tarefa.statusProridade.includes('baixa'))
@@ -263,32 +264,32 @@ function addTarefasNumData(tipo, tarefasOrganizada) {
   })
   return tarefasNumData
 }
-function q8organizarPorPrazo() {
+function organizarPorPrazo() {
   let tarefasNumData = addTarefasNumData('naoOrganizado')
   tarefasNumData.sort((tarefaA, tarefaB) => tarefaB.numAnoMesDia - tarefaA.numAnoMesDia)
   console.log(`Organizado por prazo (${tarefasNumData[0].prazo} ate ${tarefasNumData[tarefasNumData.length - 1].prazo})`)
   return tarefasNumData
 }
 
-function q8mudarStatusConcluida(id) {
-  let index = q8encontarId(id)
+function mudarStatusConcluida(id) {
+  let index = encontarId(id)
   console.log("checkbox " + index)
   // ! iverte o valor de uma variavel booleana
   tarefas[index].statusConcluida = !tarefas[index].statusConcluida
-  q8atualizarTarefas()
+  atualizarTarefas()
 }
 
-function q8deletar(id) {
-  let index = q8encontarId(id)
+function deletar(id) {
+  let index = encontarId(id)
   tarefas.splice(index, 1)
   console.log("deletar " + index)
-  q8atualizarTarefas()
+  atualizarTarefas()
 }
 
-function q8editar(id) {
-  let index = q8encontarId(id)
-  q8mudarModo('editar', index, id)
-  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = q8pegarElementos('elementos')
+function editar(id) {
+  let index = encontarId(id)
+  mudarModo('editar', index, id)
+  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = pegarElementos('elementos')
   console.log("editar " + index)
   inputTitulo.value = tarefas[index].titulo
   textareaDescricao.value = tarefas[index].descricao
@@ -297,22 +298,22 @@ function q8editar(id) {
 }
 
 
-function q8mudarModo(tipo, index, id) {
-  const containerTituloFuncao = document.querySelector(`#q8divTituloFuncao`)
-  const containerBotao = document.querySelector(`#q8divBotao`)
+function mudarModo(tipo, index, id) {
+  const containerTituloFuncao = document.querySelector(`#divTituloFuncao`)
+  const containerBotao = document.querySelector(`#divBotao`)
   if (tipo == 'editar') {
     containerTituloFuncao.innerHTML = `<h4>editar tarefa</h4>`
-    containerBotao.innerHTML = `<button onclick="q8criarOUmudarTarefa('mudar', ${index},${id})">Salvar</button>
-      <button onclick="q8cancelar()">Cancelar</button>`
+    containerBotao.innerHTML = `<button onclick="criarOUmudarTarefa('mudar', ${index},${id})">Salvar</button>
+      <button onclick="cancelar()">Cancelar</button>`
   }
   if (tipo == 'criar') {
     containerTituloFuncao.innerHTML = `<h4>Cadastrar tarefa</h4>`
-    containerBotao.innerHTML = `<button onclick="q8criarOUmudarTarefa('criar')">Criar tarefa</button>`
+    containerBotao.innerHTML = `<button onclick="criarOUmudarTarefa('criar')">Criar tarefa</button>`
     limparPreenchimento()
   }
 }
 function limparPreenchimento() {
-  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = q8pegarElementos('elementos')
+  let { inputTitulo, textareaDescricao, selectPrioridade, inputPrazo, selectFiltrar, selectOrdem } = pegarElementos('elementos')
 
   inputTitulo.value = ""
   textareaDescricao.value = ""
@@ -320,7 +321,7 @@ function limparPreenchimento() {
   inputPrazo.value = ""
 }
 
-function q8cancelar() {
+function cancelar() {
   console.log("cancelado")
-  q8mudarModo('criar')
+  mudarModo('criar')
 }
